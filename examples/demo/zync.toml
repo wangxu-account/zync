@@ -1,0 +1,30 @@
+# zync demo project: a fictional knowledge base for the Lumen CLI.
+# Uses the offline hash embedder so the demo needs no API key or model download.
+# The hash embedder is for demonstrating sync mechanics only; switch to
+# provider = "openai-compatible" with a real model for semantic retrieval.
+
+[sources.docs]
+type = "files"
+path = "./docs"
+include = ["**/*.md"]
+ignore = ["**/drafts/**"]
+
+[chunking]
+max_tokens = 512
+overlap = 64
+
+[embedding]
+provider = "hash"
+model = "hash-v1"
+dimensions = 64
+batch_size = 32
+max_batch_tokens = 8192
+timeout = 60.0
+
+[vector_store]
+type = "lancedb"
+path = ".zync/vectors"
+table = "lumen_docs"
+
+[state]
+path = ".zync/state.db"

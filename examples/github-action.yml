@@ -1,0 +1,35 @@
+# Example: nightly zync run on a self-hosted runner that persists `.zync/`.
+#
+# The manifest and embedding cache live in `.zync/` (gitignored), so a fresh
+# hosted runner would start from scratch on every run. Use a self-hosted
+# runner with a persistent workspace, or restore/save `.zync/` around the job.
+# The install line below points at the upstream repository; adjust it if you run a fork.
+name: zync-nightly
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: self-hosted
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install zync
+        run: python -m pip install "zync-rag @ git+https://github.com/wangxu-account/zync.git"
+      - name: Preview changes
+        run: zync diff --json
+      - name: Sync the knowledge base
+        run: zync sync --json
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+      - name: Verify the vector index
+        run: zync verify

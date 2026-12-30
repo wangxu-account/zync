@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.venv-*/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# zync runtime state
+.zync/
+*.lance/
+
+# local scratch files and tooling
+.tmp/
+.probing/
+.probe*.py
+.smoke*.py
+*.log
+.coverage
+htmlcov/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
